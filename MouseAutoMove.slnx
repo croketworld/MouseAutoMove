@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="MouseAutoMove.CLI/MouseAutoMove.CLI.csproj" />
+  <Project Path="MouseAutoMove.Core/MouseAutoMove.Core.csproj" />
   <Project Path="MouseAutoMove/MouseAutoMove.csproj" />
+  <Project Path="MouseAutoMove.Tests/MouseAutoMove.Tests.csproj" />
+  <Project Path="MouseAutoMove.Window.Tests/MouseAutoMove.Window.Tests.csproj" />
 </Solution>

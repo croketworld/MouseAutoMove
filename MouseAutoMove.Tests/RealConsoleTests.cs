@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.Versioning;
 using MouseAutoMove.Core;
 using MouseAutoMove.Window.Tests;
 
@@ -36,15 +38,14 @@ public sealed class RealConsoleTests
     });
 
     [RealMouseFact]
+    [SupportedOSPlatform("windows")]
     public void TheMenuMovesTheRealMouse()
     {
-        if (!OperatingSystem.IsWindows())
-            return;
         var mouse = new WindowsPointer();
-        Assert.True(mouse.TryMove(new(400, 400)));
+        Assert.True(mouse.TryMove(new Point(400, 400)));
         using var process = Start("--menu");
         process.StandardInput.WriteLine("1");
-        Assert.True(SpinWait.SpinUntil(() => mouse.Position == new System.Drawing.Point(402, 402), 20_000), $"The pointer is at {mouse.Position}.");
+        Assert.True(SpinWait.SpinUntil(() => mouse.Position == new Point(402, 402), 20_000), $"The pointer is at {mouse.Position}.");
         process.StandardInput.WriteLine();
         process.StandardInput.WriteLine("0");
         Finish(process);

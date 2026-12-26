@@ -8,10 +8,10 @@ public sealed class WindowTests
     private readonly FakeMouse _mouse = new();
     private readonly List<string> _pages = [];
 
-    private WindowDriver Open(IPointer? pointer = null, TimeSpan? interval = null) => new(() =>
+    private WindowDriver Open() => new(() =>
     {
         Local.TryUse("es");
-        return new MainForm(new MouseMover(pointer ?? _mouse, interval ?? TimeSpan.FromMilliseconds(20))) { OpenPage = _pages.Add };
+        return new MainForm(new MouseMover(_mouse, TimeSpan.FromMilliseconds(20))) { OpenPage = _pages.Add };
     });
 
     private static string Text(WindowDriver window, string name) => window.Read(() => WindowDriver.Find<Control>(window.Main, name).Text);
@@ -111,18 +111,5 @@ public sealed class WindowTests
         var moves = _mouse.Moves;
         Thread.Sleep(200);
         Assert.InRange(_mouse.Moves, moves, moves + 1);
-    }
-
-    /// <summary>Moves the real mouse, so it only runs where nobody is working: a virtual machine or Windows Sandbox.</summary>
-    [RealMouseFact]
-    public void TheRealMouseMoves()
-    {
-        var mouse = new WindowsPointer();
-        Assert.NotNull(mouse.Screen);
-        Assert.True(mouse.TryMove(new Point(300, 300)));
-        using var window = Open(mouse, MouseMover.DefaultInterval);
-        window.Press(window.Main, "btnStartStop");
-        Thread.Sleep(5000);
-        Assert.Equal(new Point(302, 302), mouse.Position);
     }
 }

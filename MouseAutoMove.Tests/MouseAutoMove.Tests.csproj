@@ -12,5 +12,6 @@
   <ItemGroup>
     <ProjectReference Include="../MouseAutoMove.CLI/MouseAutoMove.CLI.csproj" />
     <Using Include="Xunit" />
+    <Compile Include="../MouseAutoMove.Window.Tests/RealMouseFactAttribute.cs" />
   </ItemGroup>
 </Project>

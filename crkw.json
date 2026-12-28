@@ -1,0 +1,21 @@
+{
+  "code": "mouseautomove",
+  "name": "MouseAutoMove",
+  "kind": "Tool",
+  "pricing": "FreeOpenSource",
+  "repository": "croketworld/MouseAutoMove",
+  "guide": {
+    "es-ES": "docs/manual/es.md",
+    "en-GB": "docs/manual/en.md"
+  },
+  "texts": {
+    "es-ES": {
+      "tagline": "Mueve un poco el ratón cada dos segundos, y para solo cuando lo usas.",
+      "description": "Mueve el ratón un píxel cada dos segundos en Windows, sin salir de la pantalla principal. Se detiene cuando mueves tú el ratón. Tiene una ventana pequeña y un programa de consola."
+    },
+    "en-GB": {
+      "tagline": "Moves the mouse a little every two seconds, and stops by itself when you use it.",
+      "description": "It moves the mouse one pixel every two seconds on Windows, without leaving the main screen. It stops when you move the mouse yourself. It has a small window and a console program."
+    }
+  }
+}

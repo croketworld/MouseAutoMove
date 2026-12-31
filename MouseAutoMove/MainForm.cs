@@ -29,9 +29,13 @@ internal sealed class MainForm : Form
         ArgumentNullException.ThrowIfNull(mover);
         _mover = mover;
         _bigFont = new Font("Segoe UI", 14F, FontStyle.Bold);
+
+        // Until the end, so that the scale of the screen also reaches the controls.
+        SuspendLayout();
         Name = "MainForm";
         Text = ProductName;
         AutoScaleMode = AutoScaleMode.Dpi;
+        AutoScaleDimensions = new SizeF(96, 96);
         StartPosition = FormStartPosition.CenterScreen;
         TopMost = true;
         MaximizeBox = false;
@@ -43,6 +47,8 @@ internal sealed class MainForm : Form
         _language.Items.AddRange(["Español", "English"]);
         _language.SelectedIndex = Local.IsSpanish ? 0 : 1;
         ApplyTexts();
+        ResumeLayout(performLayout: false);
+        PerformLayout();
 
         _mover.StopArea = () => _stopOver.Checked ? Bounds : null;
         _startStop.Click += async (_, _) => await StartOrStopAsync().ConfigureAwait(true);

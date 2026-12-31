@@ -5,7 +5,7 @@ permissions:
 
 on:
   push:
-    branches: [ master, dev ]
+    branches: [ master, dev, 'try/**' ]
   pull_request:
     branches: [ master, dev ]
 
@@ -18,14 +18,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      # actions/checkout cannot read repositories that use SHA-256.
-      - name: Get the code
-        shell: bash
-        run: |
-          git init --quiet --object-format=sha256 .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git fetch --quiet --depth 1 origin "$GITHUB_REF"
-          git checkout --quiet FETCH_HEAD
+      - uses: actions/checkout@v5
 
       - name: Setup .NET 11
         uses: actions/setup-dotnet@v5
@@ -36,11 +29,34 @@ jobs:
         run: dotnet build MouseAutoMove.slnx --configuration Release
 
       - name: Test the library and the console
+        env:
+          MOUSEAUTOMOVE_REAL: 1
         run: dotnet test MouseAutoMove.Tests --configuration Release --no-build
 
       - name: Test the window
         if: runner.os == 'Windows'
         run: dotnet test MouseAutoMove.Window.Tests --configuration Release --no-build
+
+      - name: Give the screen a usual size
+        if: runner.os == 'Windows'
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+
+      - name: Test the window with the real mouse, scale and browser
+        if: runner.os == 'Windows'
+        env:
+          MOUSEAUTOMOVE_REAL: 1
+          MOUSEAUTOMOVE_PICTURES: ${{ github.workspace }}\pictures
+        run: |
+          New-Item -ItemType Directory pictures | Out-Null
+          dotnet test MouseAutoMove.Window.Tests --configuration Release --no-build --logger "console;verbosity=normal"
+
+      - name: Keep the pictures
+        if: always() && runner.os == 'Windows'
+        uses: actions/upload-artifact@v6
+        with:
+          name: pictures
+          path: pictures
+          if-no-files-found: ignore
 
       - name: Pack the console program
         run: dotnet pack MouseAutoMove.CLI --configuration Release --output artifacts

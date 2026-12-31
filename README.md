@@ -78,7 +78,7 @@ dotnet build MouseAutoMove.slnx --configuration Release
 dotnet test MouseAutoMove.Tests --configuration Release
 ```
 
-`MouseAutoMove.Window.Tests` abre la ventana mientras dura, pero usa un ratón simulado.
+`MouseAutoMove.Window.Tests` abre la ventana mientras dura, pero usa un ratón simulado. Las pruebas con ratón, navegador y escala de verdad solo funcionan con `MOUSEAUTOMOVE_REAL=1`: úsalas en un Windows desechable. GitHub las pasa en cada cambio.
 
 | Carpeta | Contenido |
 | --- | --- |
@@ -169,7 +169,7 @@ dotnet build MouseAutoMove.slnx --configuration Release
 dotnet test MouseAutoMove.Tests --configuration Release
 ```
 
-`MouseAutoMove.Window.Tests` opens the window while it runs, but uses a simulated mouse.
+`MouseAutoMove.Window.Tests` opens the window while it runs, but uses a simulated mouse. The tests with the real mouse, browser and scale only work with `MOUSEAUTOMOVE_REAL=1`: use them in a Windows that you can throw away. GitHub runs them in every change.
 
 | Folder | Contents |
 | --- | --- |
